@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASP.NET - المستويات</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- الهيدر -->
+  <header class="site-header">
+    <h1  > A S P . N E T</h1>
+    <input type="text" placeholder="Search...">
+  </header>
+
+  <!-- المحتوى -->
+  <div class="cards-wrapper">
+
+
+    <!-- المستويات -->
+    <div class="cards-container">
+
+      <a href="level1.html" class="card">
+        <div class="wrapper"><img src="./Images/1.jpg" class="cover-image"></div>
+        <h2 class="title">Level 1</h2>
+      </a>
+
+      <a href="level2.html" class="card">
+        <div class="wrapper"><img src="./Images/2.jpg" class="cover-image"></div>
+        <h2 class="title">Level 2</h2>
+      </a>
+
+      <a href="level3.html" class="card">
+        <div class="wrapper"><img src="./Images/3.jpg" class="cover-image"></div>
+        <h2 class="title">Level 3</h2>
+      </a>
+    </div>
+
+    <!-- فاصل -->
+    <hr class="divider">
+
+    <!-- المرفقات -->
+    <div class="attachments-link">
+      <a href="attachments.html" class="btn">📎 Attachments / المرفقات</a>
+    </div>
+
+  </div>
+
+  <!-- النوت المقفلة -->
+  <div class="note" id="note">
+    🔒 Note for CC
+  </div>
+
+  <script>
+    const note = document.getElementById('note');
+    note.addEventListener('click', () => {
+      const pass = prompt("🔐 Enter password to view note:");
+      if (pass === "2023") {
+        note.innerHTML = `
+          💌 I love you my full stack CC.<br>
+          I believe you will be the most successful man I have ever known.
+        `;
+      } else if (pass !== null) {
+        alert("❌ Incorrect password!");
+      }
+    });
+  </script>
+
+</body>
+</html>

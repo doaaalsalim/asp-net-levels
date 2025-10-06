@@ -1,0 +1,311 @@
+:root {
+  --navy: #2F4156;
+  --teal: #567C8D;
+  --skyblue: #C8D9E6;
+  --beige: #F5EFEB;
+  --white: #FFFFFF;
+
+  /* ألوان إضافية */
+  --text-dark: var(--navy);
+  --text-light: var(--white);
+  --accent: var(--teal);
+  --bg-main: var(--beige);
+  --bg-card: var(--skyblue);
+}
+
+/* RESET */
+* {margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* HEADER */
+header, .main-title {
+  font-size: 2.5rem;
+  margin: 40px 0 20px;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* GRID OF VIDEOS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(320px,1fr));
+  gap: 25px;
+  width: 90%;
+  padding: 20px;
+}
+
+/* CARD STYLE */
+.card {
+  background: var(--bg-card);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 20px;
+  padding: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* VIDEO TITLE */
+.video-title {
+  font-weight: 300;
+  margin-bottom: 10px;
+  color: var(--teal);
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* IFRAME */
+.card iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: none;
+  border-radius: 12px;
+}
+
+/* INDEX CARDS (Levels) */
+.cards-container {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+  padding-bottom:50px;
+}
+
+.cards-container .card {
+  width:250px;
+  height:250px;
+  overflow:hidden;
+  position:relative;
+  padding:0;
+  border-radius:25px;
+}
+
+.cards-container .card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(0.8);
+  transition:filter .3s ease;
+}
+
+.cards-container .card:hover img {filter:brightness(0.6);}
+
+.cards-container .card .title {
+  position:absolute;
+  bottom:15px;
+  width:100%;
+  text-align:center;
+  color:var(--white);
+  font-size:1.5rem;
+  font-weight:bold;
+  text-shadow:0 0 6px rgba(0,0,0,0.6);
+}
+
+/* BUTTONS */
+.buttons {
+  margin:30px;
+}
+.btn {
+  display:inline-block;
+  background: linear-gradient(45deg, var(--teal), var(--skyblue));
+  padding:10px 25px;
+  border-radius:30px;
+  color: var(--text-light);
+  text-decoration:none;
+  font-weight:bold;
+  transition:.3s;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+.btn:hover {
+  background: linear-gradient(45deg, var(--skyblue), var(--teal));
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* NOTE STYLE */
+.note {
+  margin:20px;
+  border-radius:12px;
+  background: var(--skyblue);
+  border:1px solid rgba(0,0,0,0.1);
+  font-size:1.1rem;
+  color: var(--navy);
+  text-align:center;
+  position: fixed;
+  bottom: 10px;
+  right: 15px;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.note {
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.note:hover {
+  background: var(--teal);
+  color: var(--white);
+  transform: scale(1.05);
+}
+
+/* HEADER ثابت */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--white);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.site-header h1 {
+  color: var(--teal);
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.site-header input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.2);
+  outline: none;
+  font-size: 1rem;
+}
+
+/* الحاوية الرئيسية تحت الهيدر */
+.cards-wrapper {
+  margin-top: 120px; /* مسافة للهيدر */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* RESPONSIVE */
+@media (max-width:600px) {
+  header, .main-title {font-size:1.8rem;}
+  .cards-container .card {width:180px;height:180px;}
+  .site-header h1 { font-size:1.5rem;}}
+.attachments {
+  margin: 40px auto;
+  padding: 25px;
+  width: 90%;
+  background: var(--bg-card);
+  border-radius: 15px;
+  border: 1px solid rgba(0,0,0,0.1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.attachments h2 {
+  color: var(--teal);
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.attachments ul {
+  list-style: none;
+  padding: 0;
+}
+
+.attachments li {
+  margin: 10px 0;
+  text-align: center;
+}
+
+.attachments a {
+  text-decoration: none;
+  background: linear-gradient(45deg, var(--teal), var(--skyblue));
+  color: var(--text-light);
+  padding: 10px 20px;
+  border-radius: 8px;
+  display: inline-block;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.attachments a:hover {
+  background: linear-gradient(45deg, var(--skyblue), var(--teal));
+  transform: scale(1.05);
+}
+.divider {
+  width: 80%;
+  margin: 40px auto;
+  border: none;
+  height: 2px;
+  background: var(--teal);
+  opacity: 0.5;
+}
+
+.attachments-link {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.attachments-link .btn {
+  background: linear-gradient(45deg, var(--teal), var(--skyblue));
+  color: var(--text-light);
+  padding: 12px 30px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.attachments-link .btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(45deg, var(--skyblue), var(--teal));
+}
+
+
+
+/* شبكة المرفقات */
+.attachments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  width: 90%;
+  margin: 40px auto;
+}
+
+/* كل مرفق */
+.file-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.file-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.file-card h3 {
+  color: var(--teal);
+  font-weight: 500;
+  margin-bottom: 15px;
+}
